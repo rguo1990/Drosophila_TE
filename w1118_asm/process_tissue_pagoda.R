@@ -10,15 +10,12 @@ if (!length(tissues)) tissues <- c("ovary", "body", "haltere", "head")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create("work", showWarnings = FALSE)
 
-# Set other_annotation to "annotation" for the earlier body, haltere and head analysis.
-other_annotation <- "R_annotation"
 process_tissue <- function(tissue) {
   f <- H5File$new(file.path(input_dir, paste0("s_fca_biohub_", tissue, "_10x.loom")), mode = "r")
   on.exit(if (f$is_valid) f$close_all(), add = TRUE)
   cell_names <- f[["col_attrs/CellID"]][]
   gene_names <- f[["row_attrs/Gene"]][]
-  field <- if (tissue == "ovary") "R_annotation" else other_annotation
-  annotations <- setNames(f[[paste0("col_attrs/", field)]][], cell_names)
+  annotations <- setNames(f[["col_attrs/R_annotation"]][], cell_names)
   a <- f[["matrix"]]
   parts <- lapply(seq.int(1L, length(gene_names), 256L), function(s) Matrix(a[, s:min(s + 255L, length(gene_names)), drop = FALSE], sparse = TRUE))
   bb <- do.call(cbind, parts)
