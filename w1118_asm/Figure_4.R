@@ -3,7 +3,6 @@ library(dplyr)
 library(ggplot2)
 
 # Table S7, threshold 200 (columns S:AH). Keep the reported medians and significance labels.
-# https://docs.google.com/spreadsheets/d/1WINpxpu8u02c24T_y-Kvc51oWEfsqqHE/edit?gid=566604564
 s7 <- read.csv(text = "tissue,n_bg,n_other,n_young,med_bg,med_other,med_young,sig_bg_other,sig_bg_young,sig_other_young
 antenna,5015.0,686.0,101.0,0.6116,0.6126,0.6317,ns,**,*
 body wall,4109.0,613.0,78.0,0.6748,0.6779,0.7086,ns,**,**
